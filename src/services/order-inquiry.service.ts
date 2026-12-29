@@ -10,7 +10,12 @@ export async function createOrderInquiry(input: OrderInquiryInput) {
     },
     select: { id: true, status: true, createdAt: true }
   });
-  return { id: inquiry.id, status: inquiry.status, created_at: inquiry.createdAt };
+
+  return {
+    id: inquiry.id,
+    status: inquiry.status,
+    created_at: inquiry.createdAt
+  };
 }
 
 export async function listOrderInquiries() {

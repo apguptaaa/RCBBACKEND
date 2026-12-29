@@ -1,8 +1,7 @@
 import { z } from 'zod';
 
-export const promoClaimSchema = z.object({
-  phone: z.string().trim().regex(/^\d{10}$/, 'Phone must be a 10-digit mobile number.'),
-  offer: z.literal('FLAT50')
+export const promoPhoneSchema = z.object({
+  phone: z.string().trim().regex(/^\d{10}$/, 'Phone must be a 10-digit mobile number.')
 });
 
-export type PromoClaimInput = z.infer<typeof promoClaimSchema>;
+export type PromoPhoneInput = z.infer<typeof promoPhoneSchema>;

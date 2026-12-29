@@ -25,47 +25,29 @@ export type AggregatePromoClaim = {
 }
 
 export type PromoClaimMinAggregateOutputType = {
-  id: string | null
   phone: string | null
-  offer: string | null
-  createdAt: Date | null
 }
 
 export type PromoClaimMaxAggregateOutputType = {
-  id: string | null
   phone: string | null
-  offer: string | null
-  createdAt: Date | null
 }
 
 export type PromoClaimCountAggregateOutputType = {
-  id: number
   phone: number
-  offer: number
-  createdAt: number
   _all: number
 }
 
 
 export type PromoClaimMinAggregateInputType = {
-  id?: true
   phone?: true
-  offer?: true
-  createdAt?: true
 }
 
 export type PromoClaimMaxAggregateInputType = {
-  id?: true
   phone?: true
-  offer?: true
-  createdAt?: true
 }
 
 export type PromoClaimCountAggregateInputType = {
-  id?: true
   phone?: true
-  offer?: true
-  createdAt?: true
   _all?: true
 }
 
@@ -142,10 +124,7 @@ export type PromoClaimGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 export type PromoClaimGroupByOutputType = {
-  id: string
   phone: string
-  offer: string
-  createdAt: Date
   _count: PromoClaimCountAggregateOutputType | null
   _min: PromoClaimMinAggregateOutputType | null
   _max: PromoClaimMaxAggregateOutputType | null
@@ -170,34 +149,22 @@ export type PromoClaimWhereInput = {
   AND?: Prisma.PromoClaimWhereInput | Prisma.PromoClaimWhereInput[]
   OR?: Prisma.PromoClaimWhereInput[]
   NOT?: Prisma.PromoClaimWhereInput | Prisma.PromoClaimWhereInput[]
-  id?: Prisma.UuidFilter<"PromoClaim"> | string
   phone?: Prisma.StringFilter<"PromoClaim"> | string
-  offer?: Prisma.StringFilter<"PromoClaim"> | string
-  createdAt?: Prisma.DateTimeFilter<"PromoClaim"> | Date | string
 }
 
 export type PromoClaimOrderByWithRelationInput = {
-  id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
-  offer?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type PromoClaimWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
   phone?: string
   AND?: Prisma.PromoClaimWhereInput | Prisma.PromoClaimWhereInput[]
   OR?: Prisma.PromoClaimWhereInput[]
   NOT?: Prisma.PromoClaimWhereInput | Prisma.PromoClaimWhereInput[]
-  offer?: Prisma.StringFilter<"PromoClaim"> | string
-  createdAt?: Prisma.DateTimeFilter<"PromoClaim"> | Date | string
-}, "id" | "phone">
+}, "phone">
 
 export type PromoClaimOrderByWithAggregationInput = {
-  id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
-  offer?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
   _count?: Prisma.PromoClaimCountOrderByAggregateInput
   _max?: Prisma.PromoClaimMaxOrderByAggregateInput
   _min?: Prisma.PromoClaimMinOrderByAggregateInput
@@ -207,122 +174,74 @@ export type PromoClaimScalarWhereWithAggregatesInput = {
   AND?: Prisma.PromoClaimScalarWhereWithAggregatesInput | Prisma.PromoClaimScalarWhereWithAggregatesInput[]
   OR?: Prisma.PromoClaimScalarWhereWithAggregatesInput[]
   NOT?: Prisma.PromoClaimScalarWhereWithAggregatesInput | Prisma.PromoClaimScalarWhereWithAggregatesInput[]
-  id?: Prisma.UuidWithAggregatesFilter<"PromoClaim"> | string
   phone?: Prisma.StringWithAggregatesFilter<"PromoClaim"> | string
-  offer?: Prisma.StringWithAggregatesFilter<"PromoClaim"> | string
-  createdAt?: Prisma.DateTimeWithAggregatesFilter<"PromoClaim"> | Date | string
 }
 
 export type PromoClaimCreateInput = {
-  id?: string
   phone: string
-  offer: string
-  createdAt?: Date | string
 }
 
 export type PromoClaimUncheckedCreateInput = {
-  id?: string
   phone: string
-  offer: string
-  createdAt?: Date | string
 }
 
 export type PromoClaimUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
-  offer?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoClaimUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
-  offer?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoClaimCreateManyInput = {
-  id?: string
   phone: string
-  offer: string
-  createdAt?: Date | string
 }
 
 export type PromoClaimUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
-  offer?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoClaimUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
-  offer?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type PromoClaimCountOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
-  offer?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type PromoClaimMaxOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
-  offer?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 export type PromoClaimMinOrderByAggregateInput = {
-  id?: Prisma.SortOrder
   phone?: Prisma.SortOrder
-  offer?: Prisma.SortOrder
-  createdAt?: Prisma.SortOrder
 }
 
 
 
 export type PromoClaimSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   phone?: boolean
-  offer?: boolean
-  createdAt?: boolean
 }, ExtArgs["result"]["promoClaim"]>
 
 export type PromoClaimSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   phone?: boolean
-  offer?: boolean
-  createdAt?: boolean
 }, ExtArgs["result"]["promoClaim"]>
 
 export type PromoClaimSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
   phone?: boolean
-  offer?: boolean
-  createdAt?: boolean
 }, ExtArgs["result"]["promoClaim"]>
 
 export type PromoClaimSelectScalar = {
-  id?: boolean
   phone?: boolean
-  offer?: boolean
-  createdAt?: boolean
 }
 
-export type PromoClaimOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "phone" | "offer" | "createdAt", ExtArgs["result"]["promoClaim"]>
+export type PromoClaimOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"phone", ExtArgs["result"]["promoClaim"]>
 
 export type $PromoClaimPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PromoClaim"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
     phone: string
-    offer: string
-    createdAt: Date
   }, ExtArgs["result"]["promoClaim"]>
   composites: {}
 }
@@ -406,8 +325,8 @@ export interface PromoClaimDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * // Get first 10 PromoClaims
    * const promoClaims = await prisma.promoClaim.findMany({ take: 10 })
    * 
-   * // Only select the `id`
-   * const promoClaimWithIdOnly = await prisma.promoClaim.findMany({ select: { id: true } })
+   * // Only select the `phone`
+   * const promoClaimWithPhoneOnly = await prisma.promoClaim.findMany({ select: { phone: true } })
    * 
    */
   findMany<T extends PromoClaimFindManyArgs>(args?: Prisma.SelectSubset<T, PromoClaimFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PromoClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -451,9 +370,9 @@ export interface PromoClaimDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Create many PromoClaims and only return the `id`
-   * const promoClaimWithIdOnly = await prisma.promoClaim.createManyAndReturn({
-   *   select: { id: true },
+   * // Create many PromoClaims and only return the `phone`
+   * const promoClaimWithPhoneOnly = await prisma.promoClaim.createManyAndReturn({
+   *   select: { phone: true },
    *   data: [
    *     // ... provide data here
    *   ]
@@ -542,9 +461,9 @@ export interface PromoClaimDelegate<ExtArgs extends runtime.Types.Extensions.Int
    *   ]
    * })
    * 
-   * // Update zero or more PromoClaims and only return the `id`
-   * const promoClaimWithIdOnly = await prisma.promoClaim.updateManyAndReturn({
-   *   select: { id: true },
+   * // Update zero or more PromoClaims and only return the `phone`
+   * const promoClaimWithPhoneOnly = await prisma.promoClaim.updateManyAndReturn({
+   *   select: { phone: true },
    *   where: {
    *     // ... provide filter here
    *   },
@@ -746,10 +665,7 @@ export interface Prisma__PromoClaimClient<T, Null = never, ExtArgs extends runti
  * Fields of the PromoClaim model
  */
 export interface PromoClaimFieldRefs {
-  readonly id: Prisma.FieldRef<"PromoClaim", 'String'>
   readonly phone: Prisma.FieldRef<"PromoClaim", 'String'>
-  readonly offer: Prisma.FieldRef<"PromoClaim", 'String'>
-  readonly createdAt: Prisma.FieldRef<"PromoClaim", 'DateTime'>
 }
     
 

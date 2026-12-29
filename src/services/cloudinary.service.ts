@@ -43,7 +43,8 @@ export async function uploadImage(file: Express.Multer.File) {
     const stream = cloudinary.uploader.upload_stream(
       {
         folder: process.env.CLOUDINARY_UPLOAD_FOLDER || 'rcbpro',
-        resource_type: 'image'
+        resource_type: 'image',
+        transformation: [{ width: 1600, height: 1600, crop: 'limit' }]
       },
       (error, result) => {
         if (error) {
@@ -55,8 +56,20 @@ export async function uploadImage(file: Express.Multer.File) {
           return;
         }
 
+        const optimizedUrl = result.format === 'gif'
+          ? result.secure_url
+          : cloudinary.url(result.public_id, {
+            secure: true,
+            resource_type: 'image',
+            version: result.version,
+            transformation: [
+              { width: 1600, height: 1600, crop: 'limit' },
+              { fetch_format: 'auto', quality: 'auto' }
+            ]
+          });
+
         resolve({
-          url: result.secure_url,
+          url: optimizedUrl,
           publicId: result.public_id,
           format: result.format,
           bytes: result.bytes

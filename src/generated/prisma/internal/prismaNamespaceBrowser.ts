@@ -203,10 +203,7 @@ export type NewsletterSubscriberScalarFieldEnum = (typeof NewsletterSubscriberSc
 
 
 export const PromoClaimScalarFieldEnum = {
-  id: 'id',
-  phone: 'phone',
-  offer: 'offer',
-  createdAt: 'createdAt'
+  phone: 'phone'
 } as const
 
 export type PromoClaimScalarFieldEnum = (typeof PromoClaimScalarFieldEnum)[keyof typeof PromoClaimScalarFieldEnum]

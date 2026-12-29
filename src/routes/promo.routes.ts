@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import { claimPromo } from '../controllers/promo.controller.js';
+import { savePromoPhone } from '../controllers/promo.controller.js';
 import asyncHandler from '../utils/asyncHandler.js';
 
 const router = Router();
@@ -11,6 +11,6 @@ const claimLimiter = rateLimit({
   legacyHeaders: false
 });
 
-router.post('/claim', claimLimiter, asyncHandler(claimPromo));
+router.post('/claim', claimLimiter, asyncHandler(savePromoPhone));
 
 export default router;
