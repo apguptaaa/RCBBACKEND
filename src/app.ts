@@ -21,6 +21,7 @@ import healthRoutes from './routes/health.routes.js';
 import uploadsRoutes from './routes/uploads.routes.js';
 import promoRoutes from './routes/promo.routes.js';
 import adminTrashRoutes from './routes/admin-trash.routes.js';
+import contentRoutes from './routes/content.routes.js';
 
 const app = express();
 
@@ -45,6 +46,7 @@ app.use('/api/v1/admin/reviews', adminReviewsRoutes);
 app.use('/api/v1/admin/trash', adminTrashRoutes);
 app.use('/api/v1/admin/uploads', uploadsRoutes);
 app.use('/api/v1/promo', promoRoutes);
+app.use('/api/v1/content', contentRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 

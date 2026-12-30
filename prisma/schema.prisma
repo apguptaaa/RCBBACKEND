@@ -191,6 +191,14 @@ model OrderInquiry {
   @@map("order_inquiries")
 }
 
+model SiteContent {
+  key       String   @id @db.VarChar(100)
+  value     String   @db.VarChar(2000)
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("site_content")
+}
+
 model SchemaMigration {
   version   String   @id
   appliedAt DateTime @default(now()) @map("applied_at") @db.Timestamptz(6)

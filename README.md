@@ -7,7 +7,7 @@ The source is split by responsibility: `routes/`, `controllers/`, and `validator
 ## Local setup
 
 1. Copy `.env.example` to `.env`.
-2. Set `DATABASE_URL` to the rotated Neon connection string, `JWT_SECRET` to a random secret of at least 32 characters, and `CORS_ORIGIN` to the frontend origin.
+2. Set `DATABASE_URL` to your Neon connection string, `JWT_SECRET` to a random secret of at least 32 characters, `CORS_ORIGIN` to the frontend origin, and `CLOUDINARY_URL` using the format documented in `.env.example`. Set these variables in the backend hosting environment as well; never commit their actual values.
 3. Configure the initial administrator using `ADMIN_EMAIL` and a bcrypt `ADMIN_PASSWORD_HASH`. For example, with `ADMIN_PASSWORD` temporarily set in the local shell:
 
    ```powershell

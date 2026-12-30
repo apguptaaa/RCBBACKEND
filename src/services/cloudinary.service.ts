@@ -15,6 +15,14 @@ const imageSignatures: Record<string, (buffer: Buffer) => boolean> = {
 };
 
 function configureCloudinary(): void {
+  if (process.env.CLOUDINARY_URL) {
+    const config = cloudinary.config();
+    if (!config.cloud_name || !config.api_key || !config.api_secret) {
+      throw new AppError('Cloudinary is not configured on the server.', 503);
+    }
+    return;
+  }
+
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME;
   const apiKey = process.env.CLOUDINARY_API_KEY;
   const apiSecret = process.env.CLOUDINARY_API_SECRET;
@@ -48,7 +56,11 @@ export async function uploadImage(file: Express.Multer.File) {
       },
       (error, result) => {
         if (error) {
-          reject(error);
+          console.error('Cloudinary upload error:', error);
+          const message = typeof error.message === 'string' && error.message.trim()
+            ? error.message.trim()
+            : 'Cloudinary rejected the upload.';
+          reject(new AppError(`Image upload failed: ${message}`, 502));
           return;
         }
         if (!result) {
