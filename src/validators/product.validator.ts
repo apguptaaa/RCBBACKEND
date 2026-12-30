@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { text } from './common.validator.js';
 
+const weightOption = z.object({
+  name: text(40),
+  price: z.coerce.number().finite().positive().max(1_000_000)
+});
+
 export const productSchema = z.object({
   name: text(120),
   category: text(120),
@@ -21,6 +26,11 @@ export const productSchema = z.object({
     'Fresh fruit'
   ]),
   unit_type: z.enum(['weight', 'count']).default('weight'),
+  // Variants typed by the admin. Left out means "keep what is saved".
+  weight_options: z.array(weightOption).max(12)
+    .refine(options => new Set(options.map(option => option.name.toLowerCase())).size === options.length, 'Each variant can be added only once.')
+    .optional(),
+  in_stock: z.boolean().optional(),
   active: z.boolean().default(true)
 });
 

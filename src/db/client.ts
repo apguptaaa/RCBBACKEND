@@ -9,9 +9,21 @@ const globalForPrisma = globalThis as typeof globalThis & {
   prisma?: PrismaClient;
 };
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+// pg v9 will weaken sslmode=require/prefer/verify-ca. Keep today's strict check explicitly.
+const connectionString = process.env.DATABASE_URL.replace(/sslmode=(require|prefer|verify-ca)\b/, 'sslmode=verify-full');
+
+const adapter = new PrismaPg({
+  connectionString,
+  max: 10,
+  // Neon can take several seconds to wake from idle; the default wait is too short.
+  connectionTimeoutMillis: 15_000,
+  idleTimeoutMillis: 30_000,
+  keepAlive: true
+});
+
 export const prisma = globalForPrisma.prisma ?? new PrismaClient({
   adapter,
+  transactionOptions: { maxWait: 15_000, timeout: 30_000 },
   log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error']
 });
 

@@ -83,6 +83,21 @@ export type Cart = Prisma.CartModel
  */
 export type OrderInquiry = Prisma.OrderInquiryModel
 /**
+ * Model Gift
+ * 
+ */
+export type Gift = Prisma.GiftModel
+/**
+ * Model GiftClaim
+ * 
+ */
+export type GiftClaim = Prisma.GiftClaimModel
+/**
+ * Model SiteContent
+ * 
+ */
+export type SiteContent = Prisma.SiteContentModel
+/**
  * Model SchemaMigration
  * 
  */
