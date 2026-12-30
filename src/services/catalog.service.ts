@@ -6,7 +6,8 @@ import type {
   CatalogRecord,
   CategoryRecord,
   ProductRecord,
-  SubcategoryRecord
+  SubcategoryRecord,
+  WeightOptionRecord
 } from '../models/catalog.model.js';
 import type { AddonInput } from '../validators/addon.validator.js';
 import type { BannerInput } from '../validators/banner.validator.js';
@@ -38,6 +39,10 @@ function mapProduct(
     description: product.description,
     flavours: product.flavours,
     unit_type: product.unitType === 'count' ? 'count' : 'weight',
+    weight_options: Array.isArray(product.weightOptions)
+      ? product.weightOptions as unknown as WeightOptionRecord[]
+      : [],
+    in_stock: product.inStock,
     active: product.active
   };
 }
@@ -143,15 +148,32 @@ async function getProduct(id: number): Promise<ProductRecord> {
   return mapProduct(product);
 }
 
+/** Two cakes can't share a title. A cake that keeps its own title can always be saved. */
+async function assertUniqueName(name: string, id?: number): Promise<void> {
+  if (id !== undefined && (await getProduct(id)).name.toLowerCase() === name.toLowerCase()) return;
+  const other = await prisma.product.findFirst({
+    where: { name: { equals: name, mode: 'insensitive' }, deletedAt: null },
+    select: { id: true }
+  });
+  if (other) throw new AppError('A cake with this title already exists. Change the title.', 409);
+}
+
 export async function saveProduct(input: ProductInput, id?: number): Promise<ProductRecord> {
+  await assertUniqueName(input.name, id);
   const category = await findCategory(input.category);
   const subcategory = await findSubcategory(category.id, input.subcategory);
+  const saved = id !== undefined && input.weight_options === undefined
+    ? (await getProduct(id)).weight_options
+    : input.weight_options ?? [];
+  // The cheapest variant is the price shown in cake lists. Variants have no compare-at price.
+  const cheapest = saved.length ? Math.min(...saved.map(option => option.price)) : undefined;
   const data = {
     name: input.name,
     categoryId: category.id,
     subcategoryId: subcategory?.id ?? null,
-    price: input.price,
-    oldPrice: input.old_price,
+    price: cheapest ?? input.price,
+    oldPrice: cheapest === undefined ? input.old_price : 0,
+    weightOptions: saved.map(({ name, price }) => ({ name, price })),
     rating: input.rating,
     reviews: input.reviews,
     badge: input.badge,
@@ -160,6 +182,7 @@ export async function saveProduct(input: ProductInput, id?: number): Promise<Pro
     description: input.description,
     flavours: input.flavours,
     unitType: input.unit_type,
+    inStock: input.in_stock,
     active: input.active
   };
 

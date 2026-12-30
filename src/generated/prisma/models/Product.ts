@@ -56,6 +56,7 @@ export type ProductMinAggregateOutputType = {
   image: string | null
   description: string | null
   unitType: string | null
+  inStock: boolean | null
   active: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -76,6 +77,7 @@ export type ProductMaxAggregateOutputType = {
   image: string | null
   description: string | null
   unitType: string | null
+  inStock: boolean | null
   active: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -97,6 +99,8 @@ export type ProductCountAggregateOutputType = {
   description: number
   flavours: number
   unitType: number
+  weightOptions: number
+  inStock: number
   active: number
   createdAt: number
   updatedAt: number
@@ -135,6 +139,7 @@ export type ProductMinAggregateInputType = {
   image?: true
   description?: true
   unitType?: true
+  inStock?: true
   active?: true
   createdAt?: true
   updatedAt?: true
@@ -155,6 +160,7 @@ export type ProductMaxAggregateInputType = {
   image?: true
   description?: true
   unitType?: true
+  inStock?: true
   active?: true
   createdAt?: true
   updatedAt?: true
@@ -176,6 +182,8 @@ export type ProductCountAggregateInputType = {
   description?: true
   flavours?: true
   unitType?: true
+  weightOptions?: true
+  inStock?: true
   active?: true
   createdAt?: true
   updatedAt?: true
@@ -284,6 +292,8 @@ export type ProductGroupByOutputType = {
   description: string
   flavours: string[]
   unitType: string
+  weightOptions: runtime.JsonValue
+  inStock: boolean
   active: boolean
   createdAt: Date
   updatedAt: Date
@@ -328,6 +338,8 @@ export type ProductWhereInput = {
   description?: Prisma.StringFilter<"Product"> | string
   flavours?: Prisma.StringNullableListFilter<"Product">
   unitType?: Prisma.StringFilter<"Product"> | string
+  weightOptions?: Prisma.JsonFilter<"Product">
+  inStock?: Prisma.BoolFilter<"Product"> | boolean
   active?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -336,6 +348,7 @@ export type ProductWhereInput = {
   subcategory?: Prisma.XOR<Prisma.SubcategoryNullableScalarRelationFilter, Prisma.SubcategoryWhereInput> | null
   addons?: Prisma.AddonListRelationFilter
   favorites?: Prisma.FavoriteListRelationFilter
+  gifts?: Prisma.GiftListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
@@ -353,6 +366,8 @@ export type ProductOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   flavours?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
+  weightOptions?: Prisma.SortOrder
+  inStock?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -361,6 +376,7 @@ export type ProductOrderByWithRelationInput = {
   subcategory?: Prisma.SubcategoryOrderByWithRelationInput
   addons?: Prisma.AddonOrderByRelationAggregateInput
   favorites?: Prisma.FavoriteOrderByRelationAggregateInput
+  gifts?: Prisma.GiftOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -381,6 +397,8 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Product"> | string
   flavours?: Prisma.StringNullableListFilter<"Product">
   unitType?: Prisma.StringFilter<"Product"> | string
+  weightOptions?: Prisma.JsonFilter<"Product">
+  inStock?: Prisma.BoolFilter<"Product"> | boolean
   active?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -389,6 +407,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   subcategory?: Prisma.XOR<Prisma.SubcategoryNullableScalarRelationFilter, Prisma.SubcategoryWhereInput> | null
   addons?: Prisma.AddonListRelationFilter
   favorites?: Prisma.FavoriteListRelationFilter
+  gifts?: Prisma.GiftListRelationFilter
 }, "id">
 
 export type ProductOrderByWithAggregationInput = {
@@ -406,6 +425,8 @@ export type ProductOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   flavours?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
+  weightOptions?: Prisma.SortOrder
+  inStock?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -435,6 +456,8 @@ export type ProductScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Product"> | string
   flavours?: Prisma.StringNullableListFilter<"Product">
   unitType?: Prisma.StringWithAggregatesFilter<"Product"> | string
+  weightOptions?: Prisma.JsonWithAggregatesFilter<"Product">
+  inStock?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   active?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -453,6 +476,8 @@ export type ProductCreateInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -461,6 +486,7 @@ export type ProductCreateInput = {
   subcategory?: Prisma.SubcategoryCreateNestedOneWithoutProductsInput
   addons?: Prisma.AddonCreateNestedManyWithoutProductInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
@@ -478,12 +504,15 @@ export type ProductUncheckedCreateInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   addons?: Prisma.AddonUncheckedCreateNestedManyWithoutProductInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -498,6 +527,8 @@ export type ProductUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -506,6 +537,7 @@ export type ProductUpdateInput = {
   subcategory?: Prisma.SubcategoryUpdateOneWithoutProductsNestedInput
   addons?: Prisma.AddonUpdateManyWithoutProductNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
@@ -523,12 +555,15 @@ export type ProductUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addons?: Prisma.AddonUncheckedUpdateManyWithoutProductNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
@@ -546,6 +581,8 @@ export type ProductCreateManyInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -564,6 +601,8 @@ export type ProductUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -585,6 +624,8 @@ export type ProductUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -624,6 +665,8 @@ export type ProductCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   flavours?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
+  weightOptions?: Prisma.SortOrder
+  inStock?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -652,6 +695,7 @@ export type ProductMaxOrderByAggregateInput = {
   image?: Prisma.SortOrder
   description?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
+  inStock?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -672,6 +716,7 @@ export type ProductMinOrderByAggregateInput = {
   image?: Prisma.SortOrder
   description?: Prisma.SortOrder
   unitType?: Prisma.SortOrder
+  inStock?: Prisma.SortOrder
   active?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -839,6 +884,22 @@ export type ProductUpdateOneRequiredWithoutFavoritesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutFavoritesInput, Prisma.ProductUpdateWithoutFavoritesInput>, Prisma.ProductUncheckedUpdateWithoutFavoritesInput>
 }
 
+export type ProductCreateNestedOneWithoutGiftsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutGiftsInput, Prisma.ProductUncheckedCreateWithoutGiftsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutGiftsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneWithoutGiftsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutGiftsInput, Prisma.ProductUncheckedCreateWithoutGiftsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutGiftsInput
+  upsert?: Prisma.ProductUpsertWithoutGiftsInput
+  disconnect?: Prisma.ProductWhereInput | boolean
+  delete?: Prisma.ProductWhereInput | boolean
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutGiftsInput, Prisma.ProductUpdateWithoutGiftsInput>, Prisma.ProductUncheckedUpdateWithoutGiftsInput>
+}
+
 export type ProductCreateWithoutCategoryInput = {
   name: string
   price: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -851,6 +912,8 @@ export type ProductCreateWithoutCategoryInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -858,6 +921,7 @@ export type ProductCreateWithoutCategoryInput = {
   subcategory?: Prisma.SubcategoryCreateNestedOneWithoutProductsInput
   addons?: Prisma.AddonCreateNestedManyWithoutProductInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -874,12 +938,15 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   addons?: Prisma.AddonUncheckedCreateNestedManyWithoutProductInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -926,6 +993,8 @@ export type ProductScalarWhereInput = {
   description?: Prisma.StringFilter<"Product"> | string
   flavours?: Prisma.StringNullableListFilter<"Product">
   unitType?: Prisma.StringFilter<"Product"> | string
+  weightOptions?: Prisma.JsonFilter<"Product">
+  inStock?: Prisma.BoolFilter<"Product"> | boolean
   active?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
@@ -944,6 +1013,8 @@ export type ProductCreateWithoutSubcategoryInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -951,6 +1022,7 @@ export type ProductCreateWithoutSubcategoryInput = {
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   addons?: Prisma.AddonCreateNestedManyWithoutProductInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutSubcategoryInput = {
@@ -967,12 +1039,15 @@ export type ProductUncheckedCreateWithoutSubcategoryInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   addons?: Prisma.AddonUncheckedCreateNestedManyWithoutProductInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutSubcategoryInput = {
@@ -1013,6 +1088,8 @@ export type ProductCreateWithoutAddonsInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1020,6 +1097,7 @@ export type ProductCreateWithoutAddonsInput = {
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   subcategory?: Prisma.SubcategoryCreateNestedOneWithoutProductsInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutAddonsInput = {
@@ -1037,11 +1115,14 @@ export type ProductUncheckedCreateWithoutAddonsInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutAddonsInput = {
@@ -1072,6 +1153,8 @@ export type ProductUpdateWithoutAddonsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1079,6 +1162,7 @@ export type ProductUpdateWithoutAddonsInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   subcategory?: Prisma.SubcategoryUpdateOneWithoutProductsNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutAddonsInput = {
@@ -1096,11 +1180,14 @@ export type ProductUncheckedUpdateWithoutAddonsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutFavoritesInput = {
@@ -1115,6 +1202,8 @@ export type ProductCreateWithoutFavoritesInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1122,6 +1211,7 @@ export type ProductCreateWithoutFavoritesInput = {
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   subcategory?: Prisma.SubcategoryCreateNestedOneWithoutProductsInput
   addons?: Prisma.AddonCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutFavoritesInput = {
@@ -1139,11 +1229,14 @@ export type ProductUncheckedCreateWithoutFavoritesInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   addons?: Prisma.AddonUncheckedCreateNestedManyWithoutProductInput
+  gifts?: Prisma.GiftUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutFavoritesInput = {
@@ -1174,6 +1267,8 @@ export type ProductUpdateWithoutFavoritesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1181,6 +1276,7 @@ export type ProductUpdateWithoutFavoritesInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   subcategory?: Prisma.SubcategoryUpdateOneWithoutProductsNestedInput
   addons?: Prisma.AddonUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutFavoritesInput = {
@@ -1198,11 +1294,128 @@ export type ProductUncheckedUpdateWithoutFavoritesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addons?: Prisma.AddonUncheckedUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutGiftsInput = {
+  name: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  oldPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  rating?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reviews?: number
+  badge?: string
+  veg?: boolean
+  image: string
+  description?: string
+  flavours?: Prisma.ProductCreateflavoursInput | string[]
+  unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  subcategory?: Prisma.SubcategoryCreateNestedOneWithoutProductsInput
+  addons?: Prisma.AddonCreateNestedManyWithoutProductInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutGiftsInput = {
+  id?: number
+  categoryId: string
+  subcategoryId?: string | null
+  name: string
+  price: runtime.Decimal | runtime.DecimalJsLike | number | string
+  oldPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  rating?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reviews?: number
+  badge?: string
+  veg?: boolean
+  image: string
+  description?: string
+  flavours?: Prisma.ProductCreateflavoursInput | string[]
+  unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  addons?: Prisma.AddonUncheckedCreateNestedManyWithoutProductInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutGiftsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutGiftsInput, Prisma.ProductUncheckedCreateWithoutGiftsInput>
+}
+
+export type ProductUpsertWithoutGiftsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutGiftsInput, Prisma.ProductUncheckedUpdateWithoutGiftsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutGiftsInput, Prisma.ProductUncheckedCreateWithoutGiftsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutGiftsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutGiftsInput, Prisma.ProductUncheckedUpdateWithoutGiftsInput>
+}
+
+export type ProductUpdateWithoutGiftsInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  oldPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  rating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reviews?: Prisma.IntFieldUpdateOperationsInput | number
+  badge?: Prisma.StringFieldUpdateOperationsInput | string
+  veg?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  flavours?: Prisma.ProductUpdateflavoursInput | string[]
+  unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  subcategory?: Prisma.SubcategoryUpdateOneWithoutProductsNestedInput
+  addons?: Prisma.AddonUpdateManyWithoutProductNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutGiftsInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  subcategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  oldPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  rating?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reviews?: Prisma.IntFieldUpdateOperationsInput | number
+  badge?: Prisma.StringFieldUpdateOperationsInput | string
+  veg?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  flavours?: Prisma.ProductUpdateflavoursInput | string[]
+  unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  addons?: Prisma.AddonUncheckedUpdateManyWithoutProductNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyCategoryInput = {
@@ -1219,6 +1432,8 @@ export type ProductCreateManyCategoryInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1237,6 +1452,8 @@ export type ProductUpdateWithoutCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1244,6 +1461,7 @@ export type ProductUpdateWithoutCategoryInput = {
   subcategory?: Prisma.SubcategoryUpdateOneWithoutProductsNestedInput
   addons?: Prisma.AddonUpdateManyWithoutProductNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -1260,12 +1478,15 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addons?: Prisma.AddonUncheckedUpdateManyWithoutProductNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -1282,6 +1503,8 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1302,6 +1525,8 @@ export type ProductCreateManySubcategoryInput = {
   description?: string
   flavours?: Prisma.ProductCreateflavoursInput | string[]
   unitType?: string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: boolean
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1320,6 +1545,8 @@ export type ProductUpdateWithoutSubcategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1327,6 +1554,7 @@ export type ProductUpdateWithoutSubcategoryInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   addons?: Prisma.AddonUpdateManyWithoutProductNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutSubcategoryInput = {
@@ -1343,12 +1571,15 @@ export type ProductUncheckedUpdateWithoutSubcategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   addons?: Prisma.AddonUncheckedUpdateManyWithoutProductNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutProductNestedInput
+  gifts?: Prisma.GiftUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutSubcategoryInput = {
@@ -1365,6 +1596,8 @@ export type ProductUncheckedUpdateManyWithoutSubcategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   flavours?: Prisma.ProductUpdateflavoursInput | string[]
   unitType?: Prisma.StringFieldUpdateOperationsInput | string
+  weightOptions?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  inStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1379,11 +1612,13 @@ export type ProductUncheckedUpdateManyWithoutSubcategoryInput = {
 export type ProductCountOutputType = {
   addons: number
   favorites: number
+  gifts: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   addons?: boolean | ProductCountOutputTypeCountAddonsArgs
   favorites?: boolean | ProductCountOutputTypeCountFavoritesArgs
+  gifts?: boolean | ProductCountOutputTypeCountGiftsArgs
 }
 
 /**
@@ -1410,6 +1645,13 @@ export type ProductCountOutputTypeCountFavoritesArgs<ExtArgs extends runtime.Typ
   where?: Prisma.FavoriteWhereInput
 }
 
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountGiftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.GiftWhereInput
+}
+
 
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1426,6 +1668,8 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   description?: boolean
   flavours?: boolean
   unitType?: boolean
+  weightOptions?: boolean
+  inStock?: boolean
   active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1434,6 +1678,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   subcategory?: boolean | Prisma.Product$subcategoryArgs<ExtArgs>
   addons?: boolean | Prisma.Product$addonsArgs<ExtArgs>
   favorites?: boolean | Prisma.Product$favoritesArgs<ExtArgs>
+  gifts?: boolean | Prisma.Product$giftsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1452,6 +1697,8 @@ export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   flavours?: boolean
   unitType?: boolean
+  weightOptions?: boolean
+  inStock?: boolean
   active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1475,6 +1722,8 @@ export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   description?: boolean
   flavours?: boolean
   unitType?: boolean
+  weightOptions?: boolean
+  inStock?: boolean
   active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1498,18 +1747,21 @@ export type ProductSelectScalar = {
   description?: boolean
   flavours?: boolean
   unitType?: boolean
+  weightOptions?: boolean
+  inStock?: boolean
   active?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "subcategoryId" | "name" | "price" | "oldPrice" | "rating" | "reviews" | "badge" | "veg" | "image" | "description" | "flavours" | "unitType" | "active" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "subcategoryId" | "name" | "price" | "oldPrice" | "rating" | "reviews" | "badge" | "veg" | "image" | "description" | "flavours" | "unitType" | "weightOptions" | "inStock" | "active" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   subcategory?: boolean | Prisma.Product$subcategoryArgs<ExtArgs>
   addons?: boolean | Prisma.Product$addonsArgs<ExtArgs>
   favorites?: boolean | Prisma.Product$favoritesArgs<ExtArgs>
+  gifts?: boolean | Prisma.Product$giftsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1528,6 +1780,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     subcategory: Prisma.$SubcategoryPayload<ExtArgs> | null
     addons: Prisma.$AddonPayload<ExtArgs>[]
     favorites: Prisma.$FavoritePayload<ExtArgs>[]
+    gifts: Prisma.$GiftPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -1544,6 +1797,8 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     description: string
     flavours: string[]
     unitType: string
+    weightOptions: runtime.JsonValue
+    inStock: boolean
     active: boolean
     createdAt: Date
     updatedAt: Date
@@ -1946,6 +2201,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   subcategory<T extends Prisma.Product$subcategoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$subcategoryArgs<ExtArgs>>): Prisma.Prisma__SubcategoryClient<runtime.Types.Result.GetResult<Prisma.$SubcategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   addons<T extends Prisma.Product$addonsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$addonsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AddonPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   favorites<T extends Prisma.Product$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  gifts<T extends Prisma.Product$giftsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$giftsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$GiftPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1989,6 +2245,8 @@ export interface ProductFieldRefs {
   readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly flavours: Prisma.FieldRef<"Product", 'String[]'>
   readonly unitType: Prisma.FieldRef<"Product", 'String'>
+  readonly weightOptions: Prisma.FieldRef<"Product", 'Json'>
+  readonly inStock: Prisma.FieldRef<"Product", 'Boolean'>
   readonly active: Prisma.FieldRef<"Product", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Product", 'DateTime'>
@@ -2458,6 +2716,30 @@ export type Product$favoritesArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.FavoriteScalarFieldEnum | Prisma.FavoriteScalarFieldEnum[]
+}
+
+/**
+ * Product.gifts
+ */
+export type Product$giftsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Gift
+   */
+  select?: Prisma.GiftSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Gift
+   */
+  omit?: Prisma.GiftOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.GiftInclude<ExtArgs> | null
+  where?: Prisma.GiftWhereInput
+  orderBy?: Prisma.GiftOrderByWithRelationInput | Prisma.GiftOrderByWithRelationInput[]
+  cursor?: Prisma.GiftWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.GiftScalarFieldEnum | Prisma.GiftScalarFieldEnum[]
 }
 
 /**

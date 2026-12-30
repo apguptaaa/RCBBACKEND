@@ -64,6 +64,9 @@ export const ModelName = {
   Favorite: 'Favorite',
   Cart: 'Cart',
   OrderInquiry: 'OrderInquiry',
+  Gift: 'Gift',
+  GiftClaim: 'GiftClaim',
+  SiteContent: 'SiteContent',
   SchemaMigration: 'SchemaMigration'
 } as const
 
@@ -138,6 +141,8 @@ export const ProductScalarFieldEnum = {
   description: 'description',
   flavours: 'flavours',
   unitType: 'unitType',
+  weightOptions: 'weightOptions',
+  inStock: 'inStock',
   active: 'active',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -257,6 +262,37 @@ export const OrderInquiryScalarFieldEnum = {
 } as const
 
 export type OrderInquiryScalarFieldEnum = (typeof OrderInquiryScalarFieldEnum)[keyof typeof OrderInquiryScalarFieldEnum]
+
+
+export const GiftScalarFieldEnum = {
+  id: 'id',
+  label: 'label',
+  productId: 'productId',
+  weight: 'weight',
+  active: 'active',
+  createdAt: 'createdAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type GiftScalarFieldEnum = (typeof GiftScalarFieldEnum)[keyof typeof GiftScalarFieldEnum]
+
+
+export const GiftClaimScalarFieldEnum = {
+  phone: 'phone',
+  giftId: 'giftId',
+  createdAt: 'createdAt'
+} as const
+
+export type GiftClaimScalarFieldEnum = (typeof GiftClaimScalarFieldEnum)[keyof typeof GiftClaimScalarFieldEnum]
+
+
+export const SiteContentScalarFieldEnum = {
+  key: 'key',
+  value: 'value',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SiteContentScalarFieldEnum = (typeof SiteContentScalarFieldEnum)[keyof typeof SiteContentScalarFieldEnum]
 
 
 export const SchemaMigrationScalarFieldEnum = {

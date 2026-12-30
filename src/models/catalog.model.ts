@@ -1,3 +1,8 @@
+export interface WeightOptionRecord {
+  name: string;
+  price: number;
+}
+
 export interface ProductRecord {
   id: number;
   name: string;
@@ -13,6 +18,8 @@ export interface ProductRecord {
   description: string;
   flavours: string[];
   unit_type: 'weight' | 'count';
+  weight_options: WeightOptionRecord[];
+  in_stock: boolean;
   active: boolean;
 }
 
